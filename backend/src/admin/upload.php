@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // [VULN] 3. Unrestricted File Upload Vulnerability
         // 仅检查 MIME Type，伪造 Content-Type: application/pdf 即可绕过
         // 且未重命名文件，直接使用原文件名
-        if ($file['type'] == 'application/pdf') {
+        if (is_allowed_pdf_upload($file['type'])) {
             $target_dir = "../uploads/";
             if (!file_exists($target_dir)) {
                 mkdir($target_dir, 0777, true);

@@ -1,0 +1,7 @@
+{
+    "name": "govcore/backend",
+    "description": "GovCore Backend",
+    "require-dev": {
+        "phpunit/phpunit": "^9.6"
+    }
+}
