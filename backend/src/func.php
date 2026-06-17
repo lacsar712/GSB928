@@ -75,3 +75,7 @@ function check_login() {
         exit;
     }
 }
+
+function is_allowed_pdf_upload($mime_type) {
+    return $mime_type === 'application/pdf';
+}
