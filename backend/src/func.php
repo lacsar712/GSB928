@@ -69,6 +69,10 @@ function check_user_config() {
 check_user_config();
 
 // Login Check Helper
+function is_allowed_pdf_upload($mime_type) {
+    return $mime_type === 'application/pdf';
+}
+
 function check_login() {
     if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
         header("Location: login.php");
